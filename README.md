@@ -1,51 +1,49 @@
-# Banking Data Analysis (SQL)
+# Banking Customer, Loan and Branch Analytics
 
-SQL queries that answer 50 business questions about bank customers, balances, loans, credit risk and branch performance.
+A SQL project on customer-level banking data. It answers business questions for bank management: who the high-value customers are, how balances and loans are spread across branches, which customers look risky, and how account openings change over time.
+
+## Dashboard
+
+![Project summary: 49 business questions answered across 6 areas](dashboard.png)
+
+*Project scope at a glance: business questions answered by area.*
+
+## Project overview
+
+The project translates 49 business questions into SQL analysis covering customer value, deposits, credit risk, branch performance, growth and data quality. The queries are in [banking_data_analysis.sql](banking_data_analysis.sql).
+
+**Tools:** MySQL
 
 ## Dataset
 
-One customer-level table, `realistic_banking_dataset`. The data file is not included in this repository.
+One table, `realistic_banking_dataset`, with 11 columns. The data file is not included in this repository.
 
-| Column | Description |
-| --- | --- |
-| `customer_id` | Customer identifier |
-| `customer_name` | Customer name |
-| `age`, `gender` | Customer details |
-| `branch` | Bank branch |
-| `account_type` | Account type, such as Savings or Current |
-| `balance` | Account balance |
-| `loan_amount` | Loan amount (0 means no loan) |
-| `credit_score` | Credit score |
-| `transaction_count` | Total number of transactions |
-| `account_open_date` | Date the account was opened |
+| Group | Columns |
+|---|---|
+| Customer | `customer_id`, `customer_name`, `age`, `gender` |
+| Account | `branch`, `account_type`, `balance`, `account_open_date` |
+| Credit and activity | `loan_amount`, `credit_score`, `transaction_count` |
 
-## Business areas covered
+## Business questions covered
 
-- **Customer segmentation:** high, medium and low value customers, premium eligibility
-- **Balance concentration:** Pareto analysis, percentiles, outliers
-- **Credit and loan risk:** risk profiles, loan-to-balance ratio, default flags
-- **Branch performance:** deposits vs loans, rankings, composite score
-- **Growth:** monthly acquisition trend, yearly cohorts
-- **Data quality:** duplicates, missing and invalid values
+Question numbers match the SQL script.
 
-## SQL concepts used
-
-- `GROUP BY`, `HAVING` and conditional aggregation with `CASE`
-- Subqueries, including correlated subqueries
-- Common table expressions (CTEs)
-- Window functions: `ROW_NUMBER`, `DENSE_RANK`, `NTILE`, `CUME_DIST`, `LAG`
-- Running totals and rolling averages
-- Date functions and NULL-safe division with `NULLIF`
-
-## How to run
-
-1. Use MySQL 8.0 or later.
-2. Create a database and import your data into a table named `realistic_banking_dataset` with the columns above.
-3. Open `banking_data_analysis.sql` and run the queries one at a time.
+| Module | Questions |
+|---|---|
+| **A. Customer segmentation and behaviour** | Q1 top customers per branch, Q8 above-average activity, Q9 inactive customers, Q11 age distribution, Q12 high balance and high loan, Q13 high credit score without loan, Q20 long-standing active customers, Q21 balance above loan, Q22 borrowers with low activity, Q23 loan by age group, Q24 unusually high activity, Q26 value segments, Q32 churn risk, Q42 lifetime value proxy, Q43 premium eligibility, Q45 ranking dashboard query, Q50 customer profile |
+| **B. Balances and deposits** | Q2 deposits vs loans, Q4 below branch average, Q14 branch share of balance, Q17 top and bottom 5%, Q18 Savings vs Current, Q25 median balance, Q29 Pareto analysis, Q34 above branch average, Q40 balance outliers, Q49 activity vs balance mismatch |
+| **C. Loans and credit risk** | Q3 loan penetration, Q5 credit score by loan status, Q7 loan to non-loan ratio, Q15 below-average credit score, Q27 risk profile, Q33 loan utilisation, Q37 branch risk exposure, Q46 credit score vs loan amount, Q47 default risk flags |
+| **D. Branch performance** | Q6 high-value customers, Q10 transaction activity, Q16 top loan branches, Q19 lowest credit score, Q28 rankings within branch, Q39 credit score distribution, Q41 composite score |
+| **E. Growth and trends** | Q30 rolling transaction average, Q35 monthly acquisition, Q36 yearly cohorts, Q48 branch growth |
+| **F. Data quality** | Q31 duplicate customers, Q44 missing and invalid values |
 
 ## Assumptions and limitations
 
-- "Inactive" means fewer than 10 transactions; "active" means 10 or more.
-- The composite branch score weights balance 70% and transactions 30%, each scaled against the best branch.
-- The customer lifetime value and default risk scores are simple illustrative proxies, not validated models.
-- Question 38 (transaction spikes) is not answered because the data has no transaction dates.
+- "Active" means 10 or more transactions.
+- The composite branch score weights balance 70% and transactions 30%.
+- Lifetime value and default risk scores are simple proxies, not validated models.
+- There are no transaction dates, so sudden spikes in transactions (Q38) cannot be analysed.
+
+## Author
+
+**[Your Name]** | [GitHub](https://github.com/your-username) | [LinkedIn](https://www.linkedin.com/in/your-profile)
